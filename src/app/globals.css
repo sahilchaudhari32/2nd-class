@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 /* Tailwind v4 Theme Colors */
+/* Tailwind's @theme is a valid v4 directive, though generic CSS linters may not recognize it. */
+/* stylelint-disable at-rule-no-unknown */
 @theme {
   --color-primary: #173F35;
   --color-secondary: #2F6955;
@@ -14,6 +16,7 @@
   --color-warning: #D69A35;
   --color-error: #C74D4D;
 }
+/* stylelint-enable at-rule-no-unknown */
 
 * {
   box-sizing: border-box;

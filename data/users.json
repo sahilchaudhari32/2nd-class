@@ -1,0 +1,352 @@
+[
+  {
+    "name": "Aarav Mehta",
+    "email": "aarav.mehta2004@gmail.com",
+    "role": "STUDENT",
+    "college": "Nirma University",
+    "city": "Ahmedabad"
+  },
+  {
+    "name": "Priya Nair",
+    "email": "priya.nair@nitc.edu",
+    "role": "STUDENT",
+    "college": "NIT Calicut",
+    "city": "Kozhikode"
+  },
+  {
+    "name": "Rohan Verma",
+    "email": "rohan.verma@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Sneha Iyer",
+    "email": "sneha.iyer.cse@gmail.com",
+    "role": "STUDENT",
+    "college": "SRM Institute of Science and Technology",
+    "city": "Chennai"
+  },
+  {
+    "name": "Daniel Okafor",
+    "email": "d.okafor@students.manipal.edu",
+    "role": "STUDENT",
+    "college": "Manipal Institute of Technology",
+    "city": "Manipal"
+  },
+  {
+    "name": "Ananya Gupta",
+    "email": "ananya.gupta@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Vikram Chopra",
+    "email": "vikram.chopra@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Kavya Bhatt",
+    "email": "kavya.bhatt2000@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Arjun Chatterjee",
+    "email": "arjun.chatterjee@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Ishita Yadav",
+    "email": "ishita.yadav@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Karan Gill",
+    "email": "karan.gill2002@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Meera Patel",
+    "email": "meera.patel@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Siddharth Bansal",
+    "email": "siddharth.bansal@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Neha Malhotra",
+    "email": "neha.malhotra2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Rahul Fernandes",
+    "email": "rahul.fernandes@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Pooja Hussain",
+    "email": "pooja.hussain@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Aditya Pandey",
+    "email": "aditya.pandey2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Divya Parmar",
+    "email": "divya.parmar@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Harsh Joshi",
+    "email": "harsh.joshi@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Tanvi Rao",
+    "email": "tanvi.rao2005@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Nikhil Agarwal",
+    "email": "nikhil.agarwal@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Riya Wong",
+    "email": "riya.wong@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Yash Saxena",
+    "email": "yash.saxena2000@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Shreya Rathod",
+    "email": "shreya.rathod@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Manish Reddy",
+    "email": "manish.reddy@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Aisha Menon",
+    "email": "aisha.menon2001@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Omar Khan",
+    "email": "omar.khan@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Lucas Tiwari",
+    "email": "lucas.tiwari@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Emma Nguyen",
+    "email": "emma.nguyen2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Chen Sinha",
+    "email": "chen.sinha@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Mei Chauhan",
+    "email": "mei.chauhan@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Sofia Kulkarni",
+    "email": "sofia.kulkarni2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Liam Pillai",
+    "email": "liam.pillai@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Fatima Ghosh",
+    "email": "fatima.ghosh@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Noah Silva",
+    "email": "noah.silva2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Zara Jain",
+    "email": "zara.jain@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Kabir Solanki",
+    "email": "kabir.solanki@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Ritika Singh",
+    "email": "ritika.singh2003@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Varun Shah",
+    "email": "varun.shah@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Simran Sethi",
+    "email": "simran.sethi@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Dev Mishra",
+    "email": "dev.mishra2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Naina Kapoor",
+    "email": "naina.kapoor@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Ayaan Dutta",
+    "email": "ayaan.dutta@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Isha Dave",
+    "email": "isha.dave2004@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Mohit Das",
+    "email": "mohit.das@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Lakshmi Desai",
+    "email": "lakshmi.desai@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Tarun Thomas",
+    "email": "tarun.thomas2005@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  },
+  {
+    "name": "Anjali Kim",
+    "email": "anjali.kim@vit.edu",
+    "role": "STUDENT",
+    "college": "VIT Vellore",
+    "city": "Vellore"
+  },
+  {
+    "name": "Jayesh Naidu",
+    "email": "jayesh.naidu@jadavpuruniversity.edu",
+    "role": "STUDENT",
+    "college": "Jadavpur University",
+    "city": "Kolkata"
+  },
+  {
+    "name": "Bhavna Trivedi",
+    "email": "bhavna.trivedi2003@gmail.com",
+    "role": "STUDENT",
+    "college": "IIT Bombay",
+    "city": "Mumbai"
+  }
+]

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
-import { Menu, X} from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,16 +13,21 @@ export function Navbar() {
   return (
     <nav className="sticky top-0 left-0 right-0 z-50 bg-card/95 border-b border-border backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 py-3.5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="p-1.5 rounded-lg bg-primary text-white">
-              <img src="https://static.vecteezy.com/system/resources/thumbnails/008/420/941/small_2x/symbolic-code-market-logo-vector.jpg" alt="" />
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="h-8 w-8 rounded-lg bg-primary overflow-hidden shrink-0 flex items-center justify-center p-0.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://static.vecteezy.com/system/resources/thumbnails/008/420/941/small_2x/symbolic-code-market-logo-vector.jpg"
+                alt="2nd-class logo"
+                className="h-full w-full object-cover rounded-md"
+              />
             </div>
-            <span className="font-bold text-primary text-lg tracking-tight">
+            <span className="font-bold text-primary text-lg tracking-tight whitespace-nowrap">
               2nd-class
             </span>
-            <span className="hidden sm:inline text-xs font-medium text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">
+            <span className="hidden md:inline text-xs font-medium text-secondary bg-secondary/10 px-2 py-0.5 rounded-full whitespace-nowrap">
               Campus Market
             </span>
           </Link>
@@ -50,12 +55,12 @@ export function Navbar() {
 
             {userName ? (
               <div className="flex items-center gap-3 ml-3 pl-4 border-l border-border">
-                <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
+                <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full max-w-[160px] truncate">
                   {userName}
                 </span>
                 <button
                   onClick={() => signOut({ callbackUrl: "/login" })}
-                  className="text-sm font-medium text-muted hover:text-error transition-colors"
+                  className="text-sm font-medium text-muted hover:text-error transition-colors whitespace-nowrap"
                 >
                   Sign out
                 </button>
@@ -110,11 +115,14 @@ export function Navbar() {
               Categories
             </Link>
             {userName ? (
-              <div className="flex items-center justify-between pt-3 mt-2 border-t border-border px-3">
-                <span className="text-sm font-medium text-primary">{userName}</span>
+              <div className="flex items-center justify-between gap-3 pt-3 mt-2 border-t border-border px-3">
+                <span className="text-sm font-medium text-primary truncate">{userName}</span>
                 <button
-                  onClick={() => signOut({ callbackUrl: "/login" })}
-                  className="text-sm font-medium text-error hover:underline"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    signOut({ callbackUrl: "/login" });
+                  }}
+                  className="text-sm font-medium text-error hover:underline shrink-0"
                 >
                   Sign out
                 </button>
