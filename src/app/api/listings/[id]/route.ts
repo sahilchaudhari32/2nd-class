@@ -1,29 +1,55 @@
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import mongoose from "mongoose";
+import { connectDB } from "@/lib/mongodb";
+import { Listing } from "@/models";
 
-export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const { id } = await params;
-    const listingId = parseInt(id);
 
-    const listing = db.getListingById(listingId) as any;
-
-    if (!listing) {
-      return NextResponse.json(
-        { error: "Listing not found" },
-        { status: 404 }
-      );
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ error: "Invalid listing ID" }, { status: 400 });
     }
 
-    // Fetch images for this listing
-    const images = db.getListingImages(listingId) as any[];
+    await connectDB();
+
+    const item = await Listing.findById(id)
+      .populate("sellerId", "name city college")
+      .lean();
+
+    if (!item) {
+      return NextResponse.json({ error: "Listing not found" }, { status: 404 });
+    }
+
+    const seller = item.sellerId as unknown as {
+      _id?: { toString(): string };
+      name?: string;
+      city?: string;
+      college?: string;
+    } | null;
 
     return NextResponse.json({
       listing: {
-        ...listing,
-        images: images.map((img: any) => img.url),
+        id: item._id.toString(),
+        title: item.title,
+        description: item.description,
+        price: item.price,
+        condition: item.condition,
+        type: item.type,
+        status: item.status,
+        location: item.location,
+        category: item.category,
+        sellerId: seller?._id?.toString() || "",
+        sellerName: seller?.name || "Student",
+        sellerCity: seller?.city || "",
+        sellerCollege: seller?.college || "",
+        images: item.images || [],
+        createdAt: item.createdAt,
       },
     });
   } catch (error) {
