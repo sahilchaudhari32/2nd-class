@@ -49,21 +49,22 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-6">
-      <div className="max-w-md w-full bg-card rounded-lg p-8 border border-border/50 shadow-sm">
-        <h2 className="text-2xl font-bold text-primary text-center mb-6">
-          Create Account
-        </h2>
+    <div className="min-h-[80vh] flex items-center justify-center bg-background p-6">
+      <div className="max-w-md w-full bg-card rounded-xl p-8 border border-border shadow-sm">
+        <div className="text-center mb-6">
+          <h2 className="text-2xl font-bold text-primary">Create Account</h2>
+          <p className="text-sm text-muted mt-1">Join your campus marketplace</p>
+        </div>
 
         {error && (
-          <div className="bg-red-100 text-red-800 p-3 rounded mb-4 text-sm">
+          <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-4 text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               Name
             </label>
             <input
@@ -71,12 +72,12 @@ export default function RegisterPage() {
               onChange={(e) => setName(e.target.value)}
               type="text"
               required
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none"
+              className="input-base"
               placeholder="Alice Johnson"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               Email
             </label>
             <input
@@ -84,12 +85,12 @@ export default function RegisterPage() {
               onChange={(e) => setEmail(e.target.value)}
               type="email"
               required
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none"
+              className="input-base"
               placeholder="alice@demo.edu"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               Password
             </label>
             <input
@@ -97,18 +98,18 @@ export default function RegisterPage() {
               onChange={(e) => setPassword(e.target.value)}
               type="password"
               required
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none"
+              className="input-base"
               placeholder="••••••••"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               College
             </label>
             <select
               value={college}
               onChange={(e) => setCollege(e.target.value)}
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none bg-card"
+              className="input-base"
             >
               {COLLEGES.map((c) => (
                 <option key={c} value={c}>
@@ -118,14 +119,14 @@ export default function RegisterPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               City
             </label>
             <input
               value={city}
               onChange={(e) => setCity(e.target.value)}
               type="text"
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none"
+              className="input-base"
               placeholder="Campus City"
             />
           </div>

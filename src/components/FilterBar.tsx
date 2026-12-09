@@ -1,5 +1,7 @@
 "use client";
 
+import { SlidersHorizontal } from "lucide-react";
+
 export interface MarketplaceFilters {
   search: string;
   category: string;
@@ -39,10 +41,15 @@ export function FilterBar({
   };
 
   return (
-    <div className="bg-card rounded-lg p-6 mb-8 border border-border/50">
+    <div className="bg-card rounded-xl p-6 mb-8 border border-border shadow-sm">
+      <div className="flex items-center gap-2 text-primary font-semibold text-sm mb-4">
+        <SlidersHorizontal className="h-4 w-4" />
+        <span>Filter &amp; Sort</span>
+      </div>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label className="block text-sm font-medium text-text/80 mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
             Search
           </label>
           <input
@@ -51,20 +58,20 @@ export function FilterBar({
             value={filters.search}
             onChange={handleChange}
             placeholder="Search items..."
-            className="w-full border border-border/50 rounded p-2 focus:border-primary outline-none"
+            className="input-base"
           />
         </div>
 
         {showCategory && (
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
               Category
             </label>
             <select
               name="category"
               value={filters.category}
               onChange={handleChange}
-              className="w-full border border-border/50 rounded p-2 bg-card focus:border-primary outline-none capitalize"
+              className="input-base capitalize"
             >
               <option value="">All Categories</option>
               {CATEGORIES.map((cat) => (
@@ -77,14 +84,14 @@ export function FilterBar({
         )}
 
         <div>
-          <label className="block text-sm font-medium text-text/80 mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
             Condition
           </label>
           <select
             name="condition"
             value={filters.condition}
             onChange={handleChange}
-            className="w-full border border-border/50 rounded p-2 bg-card focus:border-primary outline-none"
+            className="input-base"
           >
             <option value="">All Conditions</option>
             <option value="BRAND_NEW">Brand New</option>
@@ -96,14 +103,14 @@ export function FilterBar({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text/80 mb-1">
-            Type
+          <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
+            Listing Type
           </label>
           <select
             name="type"
             value={filters.type}
             onChange={handleChange}
-            className="w-full border border-border/50 rounded p-2 bg-card focus:border-primary outline-none"
+            className="input-base"
           >
             <option value="">All Types</option>
             <option value="SALE">For Sale</option>
@@ -113,7 +120,7 @@ export function FilterBar({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text/80 mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
             Min Price ($)
           </label>
           <input
@@ -123,12 +130,12 @@ export function FilterBar({
             onChange={handleChange}
             placeholder="0"
             min="0"
-            className="w-full border border-border/50 rounded p-2 focus:border-primary outline-none"
+            className="input-base"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text/80 mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
             Max Price ($)
           </label>
           <input
@@ -138,19 +145,19 @@ export function FilterBar({
             onChange={handleChange}
             placeholder="Any"
             min="0"
-            className="w-full border border-border/50 rounded p-2 focus:border-primary outline-none"
+            className="input-base"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text/80 mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5">
             Sort By
           </label>
           <select
             name="sortBy"
             value={filters.sortBy}
             onChange={handleChange}
-            className="w-full border border-border/50 rounded p-2 bg-card focus:border-primary outline-none"
+            className="input-base"
           >
             <option value="newest">Newest First</option>
             <option value="price-low">Price: Low to High</option>

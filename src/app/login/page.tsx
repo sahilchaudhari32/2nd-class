@@ -33,21 +33,22 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-6">
-      <div className="max-w-md w-full bg-card rounded-lg p-8 border border-border/50 shadow-sm">
-        <h2 className="text-2xl font-bold text-primary text-center mb-6">
-          Welcome Back
-        </h2>
+    <div className="min-h-[80vh] flex items-center justify-center bg-background p-6">
+      <div className="max-w-md w-full bg-card rounded-xl p-8 border border-border shadow-sm">
+        <div className="text-center mb-6">
+          <h2 className="text-2xl font-bold text-primary">Welcome Back</h2>
+          <p className="text-sm text-muted mt-1">Sign in to your 2nd-class account</p>
+        </div>
 
         {error && (
-          <div className="bg-red-100 text-red-800 p-3 rounded mb-4 text-sm">
+          <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-4 text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               Email
             </label>
             <input
@@ -55,12 +56,12 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               type="email"
               required
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none"
+              className="input-base"
               placeholder="alice@demo.edu"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text/80 mb-2">
+            <label className="block text-sm font-medium text-text/80 mb-1.5">
               Password
             </label>
             <input
@@ -68,7 +69,7 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               type="password"
               required
-              className="w-full border border-border/50 rounded p-3 focus:border-primary outline-none"
+              className="input-base"
               placeholder="••••••••"
             />
           </div>
