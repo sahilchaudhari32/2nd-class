@@ -58,15 +58,18 @@ export default async function Home() {
   return (
     <div className="flex flex-col items-center py-16 px-6">
       {/* Hero Section */}
-      <section className="w-full max-w-4xl text-center mb-14">
-        <h1 className="font-bold text-4xl sm:text-5xl text-primary mb-4">
+      <section className="w-full max-w-4xl text-center mb-16 py-10 px-6 rounded-2xl bg-card border border-border/60 shadow-sm">
+        <span className="inline-block text-xs font-semibold uppercase tracking-wider text-secondary bg-secondary/10 px-3 py-1 rounded-full mb-4">
+          Campus Second-Hand Marketplace
+        </span>
+        <h1 className="font-bold text-4xl sm:text-5xl text-primary mb-4 tracking-tight">
           Give Your Things a Second Chance
         </h1>
         <p className="text-text/70 text-lg sm:text-xl mb-8 max-w-2xl mx-auto">
           A student-driven marketplace to buy, sell, give away, or exchange
           second-hand items within your college community.
         </p>
-        <div className="flex items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <Link href="/marketplace" className="btn-primary">
             Browse Marketplace
           </Link>

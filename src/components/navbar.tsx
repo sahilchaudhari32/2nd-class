@@ -14,7 +14,6 @@ export function Navbar() {
     <nav className="sticky top-0 left-0 right-0 z-50 bg-card border-b border-border/50 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          {/* Brand */}
           <div className="flex items-center gap-2">
             <Link
               href="/"
@@ -27,7 +26,6 @@ export function Navbar() {
             </span>
           </div>
 
-          {/* Desktop Navigation */}
           <div className="hidden sm:flex items-center gap-6">
             <Link href="/" className="text-sm hover:text-primary transition-colors">
               Home
@@ -61,7 +59,6 @@ export function Navbar() {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="sm:hidden p-2 text-primary hover:text-secondary"
@@ -71,7 +68,6 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="mt-4 pt-4 border-t border-border/50 flex flex-col gap-3 sm:hidden">
             <Link href="/" onClick={() => setIsMenuOpen(false)} className="text-base text-primary">

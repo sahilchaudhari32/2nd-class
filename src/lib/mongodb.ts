@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-// Cache the connection across Next.js hot reloads in development
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
@@ -17,10 +16,6 @@ const cached: MongooseCache = global.mongooseCache ?? {
 
 global.mongooseCache = cached;
 
-/**
- * Connects to MongoDB using MONGODB_URI from .env.
- * Reuses an existing connection if one is already open.
- */
 export async function connectDB(): Promise<typeof mongoose> {
   if (cached.conn) {
     return cached.conn;
