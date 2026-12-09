@@ -1,24 +1,27 @@
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
-import { hashSync } from "bcrypt";
-import { db } from "@/lib/db";
+import bcrypt from "bcrypt";
+import { connectDB } from "@/lib/mongodb";
+import { User } from "@/models";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, password, passwordHash, college, city, role } = body;
+    const { name, email, password, college, city } = body;
 
-    const rawPassword = password || passwordHash;
-    if (!name || !email || !rawPassword) {
+    if (!name || !email || !password) {
       return NextResponse.json(
         { error: "Name, email, and password are required" },
         { status: 400 }
       );
     }
 
-    // Check if user already exists
-    const existingUser = db.getUserByEmail(email);
+    await connectDB();
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+    const existingUser = await User.findOne({ email: normalizedEmail }).lean();
+
     if (existingUser) {
       return NextResponse.json(
         { error: "User with this email already exists" },
@@ -26,28 +29,26 @@ export async function POST(request: Request) {
       );
     }
 
-    // Hash password if not already a bcrypt hash
-    const finalHash = rawPassword.startsWith("$2") ? rawPassword : hashSync(rawPassword, 10);
+    const passwordHash = await bcrypt.hash(String(password), 10);
 
-    // Create user
-    const userId = db.createUser(
-      name,
-      email,
-      finalHash,
-      college ? 1 : null,
-      city || "Campus City",
-      role || "STUDENT"
-    );
+    const newUser = await User.create({
+      name: String(name).trim(),
+      email: normalizedEmail,
+      passwordHash,
+      college: college ? String(college).trim() : "",
+      city: city ? String(city).trim() : "Campus City",
+      role: "STUDENT",
+    });
 
     return NextResponse.json(
-      { 
-        success: true, 
-        userId,
-        message: "Account created successfully" 
+      {
+        success: true,
+        userId: newUser._id.toString(),
+        message: "Account created successfully",
       },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("Registration error:", error);
     return NextResponse.json(
       { error: "Something went wrong. Please try again." },
