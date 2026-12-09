@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect, useCallback } from "react";
+import { use, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { Package, MapPin, User as UserIcon } from "lucide-react";
@@ -51,35 +51,49 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     setTimeout(() => setToast(null), 3000);
   };
 
-  const fetchProductDetails = useCallback(async () => {
-    setLoading(true);
+  const refreshEnquiries = async () => {
     try {
-      const response = await fetch(`/api/listings/${id}`);
-      const data = await response.json();
-
-      if (!response.ok || !data.listing) {
-        setError(data.error || "Listing not found");
-        return;
-      }
-
-      setListing(data.listing);
-      const imgs = data.listing.images || [];
-      if (imgs.length > 0) setSelectedImage(imgs[0]);
-
-      const enquiriesResponse = await fetch(`/api/enquiries?listingId=${id}`);
-      const enquiriesData = await enquiriesResponse.json();
-      setEnquiries(enquiriesData.enquiries || []);
+      const res = await fetch(`/api/enquiries?listingId=${id}`);
+      const data = await res.json();
+      setEnquiries(data.enquiries || []);
     } catch (err) {
-      console.error("Error loading product:", err);
-      setError("Failed to load product details");
-    } finally {
-      setLoading(false);
+      console.error("Error refreshing enquiries:", err);
     }
-  }, [id]);
+  };
 
   useEffect(() => {
-    fetchProductDetails();
-  }, [fetchProductDetails]);
+    let cancelled = false;
+
+    Promise.all([
+      fetch(`/api/listings/${id}`).then(async (res) => ({
+        ok: res.ok,
+        data: await res.json(),
+      })),
+      fetch(`/api/enquiries?listingId=${id}`).then((res) => res.json()),
+    ])
+      .then(([listingRes, enquiriesRes]) => {
+        if (cancelled) return;
+        if (!listingRes.ok || !listingRes.data.listing) {
+          setError(listingRes.data.error || "Listing not found");
+          return;
+        }
+        setListing(listingRes.data.listing);
+        const imgs = listingRes.data.listing.images || [];
+        if (imgs.length > 0) setSelectedImage(imgs[0]);
+        setEnquiries(enquiriesRes.enquiries || []);
+      })
+      .catch((err) => {
+        console.error("Error loading product:", err);
+        if (!cancelled) setError("Failed to load product details");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   const handleSendEnquiry = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,7 +119,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         setShowContactModal(false);
         setMessage("");
         setOfferPrice("");
-        fetchProductDetails();
+        await refreshEnquiries();
       } else {
         showNotification(data.error || "Failed to send enquiry");
       }

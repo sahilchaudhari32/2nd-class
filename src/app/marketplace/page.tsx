@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { FilterBar, type MarketplaceFilters } from "@/components/FilterBar";
 import { ProductCard, type ListingItem } from "@/components/ProductCard";
 
@@ -20,36 +20,41 @@ export default function MarketplacePage() {
   const [loading, setLoading] = useState(true);
   const limit = 12;
 
-  const fetchListings = useCallback(async () => {
-    setLoading(true);
-    try {
-      const queryParams = new URLSearchParams({
-        page: String(page),
-        limit: String(limit),
-        sortBy: filters.sortBy,
+  useEffect(() => {
+    let cancelled = false;
+
+    const queryParams = new URLSearchParams({
+      page: String(page),
+      limit: String(limit),
+      sortBy: filters.sortBy,
+    });
+
+    if (filters.search) queryParams.set("search", filters.search);
+    if (filters.category) queryParams.set("category", filters.category);
+    if (filters.condition) queryParams.set("condition", filters.condition);
+    if (filters.type) queryParams.set("type", filters.type);
+    if (filters.minPrice) queryParams.set("minPrice", filters.minPrice);
+    if (filters.maxPrice) queryParams.set("maxPrice", filters.maxPrice);
+
+    fetch(`/api/listings?${queryParams.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) {
+          setListings(data.listings || []);
+          setTotal(data.total || 0);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to fetch listings:", error);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
 
-      if (filters.search) queryParams.set("search", filters.search);
-      if (filters.category) queryParams.set("category", filters.category);
-      if (filters.condition) queryParams.set("condition", filters.condition);
-      if (filters.type) queryParams.set("type", filters.type);
-      if (filters.minPrice) queryParams.set("minPrice", filters.minPrice);
-      if (filters.maxPrice) queryParams.set("maxPrice", filters.maxPrice);
-
-      const response = await fetch(`/api/listings?${queryParams.toString()}`);
-      const data = await response.json();
-      setListings(data.listings || []);
-      setTotal(data.total || 0);
-    } catch (error) {
-      console.error("Failed to fetch listings:", error);
-    } finally {
-      setLoading(false);
-    }
+    return () => {
+      cancelled = true;
+    };
   }, [filters, page]);
-
-  useEffect(() => {
-    fetchListings();
-  }, [fetchListings]);
 
   const handleFilterChange = (name: string, value: string) => {
     setFilters((prev) => ({ ...prev, [name]: value }));

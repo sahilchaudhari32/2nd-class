@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect, useCallback } from "react";
+import { use, useState, useEffect } from "react";
 import Link from "next/link";
 import { ProductCard, type ListingItem } from "@/components/ProductCard";
 
@@ -16,27 +16,30 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
 
-  const fetchCategoryListings = useCallback(async () => {
-    setLoading(true);
-    try {
-      const queryParams = new URLSearchParams({ limit: "12" });
-      if (search) queryParams.set("search", search);
-      if (minPrice) queryParams.set("minPrice", minPrice);
-      if (maxPrice) queryParams.set("maxPrice", maxPrice);
-
-      const response = await fetch(`/api/categories/${category}?${queryParams.toString()}`);
-      const data = await response.json();
-      setListings(data.listings || []);
-    } catch (error) {
-      console.error("Failed to fetch category listings:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, [category, search, minPrice, maxPrice]);
-
   useEffect(() => {
-    fetchCategoryListings();
-  }, [fetchCategoryListings]);
+    let cancelled = false;
+
+    const queryParams = new URLSearchParams({ limit: "12" });
+    if (search) queryParams.set("search", search);
+    if (minPrice) queryParams.set("minPrice", minPrice);
+    if (maxPrice) queryParams.set("maxPrice", maxPrice);
+
+    fetch(`/api/categories/${category}?${queryParams.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) setListings(data.listings || []);
+      })
+      .catch((error) => {
+        console.error("Failed to fetch category listings:", error);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [category, search, minPrice, maxPrice]);
 
   const title = category.charAt(0).toUpperCase() + category.slice(1);
 
