@@ -22,7 +22,6 @@
 
 # misc
 .DS_Store
-*.pem
 
 # debug
 npm-debug.log*
@@ -32,12 +31,28 @@ yarn-error.log*
 
 # env files
 .env
-.env*.local
+.env*
 !.env.example
+
+# keys, certificates, and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+secrets/
+*credentials*.json
+*secret*.json
 
 # local database & logs
 pgdata/
 dev.db*
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
 *.log
 
 # vercel

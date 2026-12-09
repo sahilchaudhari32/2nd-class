@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Books",
+    "description": "Textbooks, reference books and notes for every course."
+  },
+  {
+    "id": 2,
+    "name": "Electronics",
+    "description": "Calculators, laptops, accessories and gadgets."
+  },
+  {
+    "id": 3,
+    "name": "Furniture",
+    "description": "Study tables, chairs, shelves and hostel furniture."
+  },
+  {
+    "id": 4,
+    "name": "Stationery",
+    "description": "Notebooks, drawing kits and study supplies."
+  },
+  {
+    "id": 5,
+    "name": "Appliances",
+    "description": "Kettles, fans, coolers and small appliances for rooms."
+  },
+  {
+    "id": 6,
+    "name": "Clothing",
+    "description": "Hoodies, lab coats, jackets and formal wear."
+  },
+  {
+    "id": 7,
+    "name": "Sports Equipment",
+    "description": "Bats, rackets, balls and gym gear."
+  },
+  {
+    "id": 8,
+    "name": "Other",
+    "description": "Bicycles, bags, musical instruments and more."
+  }
+]
