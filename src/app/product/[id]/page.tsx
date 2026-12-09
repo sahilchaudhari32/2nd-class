@@ -1,92 +1,89 @@
 "use client";
 
-import { use, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { use, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
+import { Package, MapPin, User as UserIcon } from "lucide-react";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
 
+interface ListingDetail {
+  id: string;
+  title: string;
+  description?: string;
+  price: number;
+  condition: string;
+  type: string;
+  status: string;
+  location?: string;
+  category?: string;
+  sellerName?: string;
+  sellerCity?: string;
+  images: string[];
+}
+
+interface EnquiryItem {
+  id: string;
+  buyerName: string;
+  message?: string;
+  offerPrice?: number;
+  createdAt: string;
+}
+
 export default function ProductDetailPage({ params }: ProductPageProps) {
   const { id } = use(params);
-  const [listing, setListing] = useState<any>(null);
-  const [images, setImages] = useState<string[]>([]);
+  const { data: session } = useSession();
+
+  const [listing, setListing] = useState<ListingDetail | null>(null);
   const [selectedImage, setSelectedImage] = useState<string>("");
-  const [enquiries, setEnquiries] = useState<any[]>([]);
+  const [enquiries, setEnquiries] = useState<EnquiryItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isFavorite, setIsFavorite] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   const [message, setMessage] = useState("");
   const [offerPrice, setOfferPrice] = useState("");
   const [toast, setToast] = useState<string | null>(null);
-  const router = useRouter();
-
-  useEffect(() => {
-    fetchProductDetails();
-  }, [id]);
 
   const showNotification = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3000);
   };
 
-  const fetchProductDetails = async () => {
+  const fetchProductDetails = useCallback(async () => {
+    setLoading(true);
     try {
-      const listingId = parseInt(id);
-      const response = await fetch(`/api/listings/${listingId}`);
+      const response = await fetch(`/api/listings/${id}`);
       const data = await response.json();
 
       if (!response.ok || !data.listing) {
-        setError("Listing not found");
+        setError(data.error || "Listing not found");
         return;
       }
 
       setListing(data.listing);
       const imgs = data.listing.images || [];
-      setImages(imgs);
-      if (imgs.length > 0) {
-        setSelectedImage(imgs[0]);
-      }
+      if (imgs.length > 0) setSelectedImage(imgs[0]);
 
-      // Fetch enquiries
-      const enquiriesResponse = await fetch(`/api/enquiries?listingId=${listingId}`);
+      const enquiriesResponse = await fetch(`/api/enquiries?listingId=${id}`);
       const enquiriesData = await enquiriesResponse.json();
       setEnquiries(enquiriesData.enquiries || []);
-    } catch (err: any) {
+    } catch (err) {
+      console.error("Error loading product:", err);
       setError("Failed to load product details");
-      console.error("Error:", err);
+    } finally {
+      setLoading(false);
     }
-  };
+  }, [id]);
 
-  const handleToggleFavorite = async () => {
-    const user = typeof window !== "undefined" ? localStorage.getItem("user") : null;
-    if (!user) {
-      showNotification("Please log in to save favorites.");
-      return;
-    }
-
-    try {
-      const res = await fetch("/api/favorites", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user, listingId: id }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setIsFavorite(data.action === "added");
-        showNotification(data.action === "added" ? "Saved to favorites!" : "Removed from favorites.");
-      }
-    } catch (e) {
-      showNotification("Failed to update favorites.");
-    }
-  };
+  useEffect(() => {
+    fetchProductDetails();
+  }, [fetchProductDetails]);
 
   const handleSendEnquiry = async (e: React.FormEvent) => {
     e.preventDefault();
-    const user = typeof window !== "undefined" ? localStorage.getItem("user") : null;
-    if (!user) {
+    if (!session?.user) {
       showNotification("Please log in to contact the seller.");
       return;
     }
@@ -97,7 +94,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           listingId: id,
-          buyerId: user,
           message,
           offerPrice: offerPrice ? parseFloat(offerPrice) : undefined,
         }),
@@ -109,236 +105,203 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         setShowContactModal(false);
         setMessage("");
         setOfferPrice("");
-        // Refresh enquiries
         fetchProductDetails();
       } else {
         showNotification(data.error || "Failed to send enquiry");
       }
-    } catch (e) {
+    } catch {
       showNotification("Failed to send enquiry.");
     }
   };
 
-  if (error) {
+  if (loading) {
     return (
-      <div className="max-w-2xl mx-auto my-16 p-8 bg-card border border-border/50 rounded-lg text-center shadow-sm">
-        <h2 className="text-2xl font-bold text-primary mb-3">Item Not Found</h2>
-        <p className="text-text/70 mb-6">{error}</p>
-        <Link href="/marketplace" className="bg-primary text-white px-6 py-2 rounded hover:bg-secondary transition-colors inline-block">
+      <div className="min-h-screen flex items-center justify-center text-text/60">
+        Loading product...
+      </div>
+    );
+  }
+
+  if (error || !listing) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-6">
+        <p className="text-lg text-error mb-4">{error || "Listing not found"}</p>
+        <Link href="/marketplace" className="btn-primary">
           Back to Marketplace
         </Link>
       </div>
     );
   }
 
-  if (!listing) {
-    return (
-      <div className="max-w-6xl mx-auto p-12 text-center text-text/60">
-        Loading product details...
-      </div>
-    );
-  }
-
   return (
-    <div className="max-w-6xl mx-auto p-6">
+    <div className="min-h-screen py-10 px-6">
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-primary text-white px-6 py-3 rounded-lg shadow-lg">
+        <div className="fixed bottom-6 right-6 z-50 bg-primary text-white px-4 py-3 rounded-lg shadow-lg text-sm">
           {toast}
         </div>
       )}
 
-      <div className="mb-6">
-        <Link href="/marketplace" className="text-sm text-secondary hover:underline">
+      <div className="max-w-5xl mx-auto">
+        <Link href="/marketplace" className="text-sm text-secondary hover:underline mb-6 inline-block">
           ← Back to Marketplace
         </Link>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {/* Image Gallery */}
-        <div>
-          <div className="relative h-96 w-full rounded-lg overflow-hidden bg-secondary/10 border border-border/50">
-            {selectedImage ? (
-              <Image
-                src={selectedImage}
-                alt={listing.title}
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            ) : (
-              <div className="h-full flex items-center justify-center">
-                <svg className="h-16 w-16 text-primary/40" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path d="M10 20v-6h4v6" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-            )}
-          </div>
-
-          {/* Thumbnails */}
-          {images.length > 1 && (
-            <div className="flex gap-3 mt-4 overflow-x-auto pb-2">
-              {images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedImage(img)}
-                  className={`relative h-20 w-20 flex-shrink-0 rounded-md overflow-hidden border-2 transition-colors ${
-                    selectedImage === img ? "border-primary" : "border-border/50 hover:border-secondary"
-                  }`}
-                >
-                  <Image src={img} alt="Thumbnail" fill className="object-cover" unoptimized />
-                </button>
-              ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 card-base p-6">
+          {/* Image Gallery */}
+          <div>
+            <div className="h-80 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden mb-3">
+              {selectedImage ? (
+                <img
+                  src={selectedImage}
+                  alt={listing.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Package className="h-16 w-16 text-gray-400" />
+              )}
             </div>
-          )}
-        </div>
 
-        {/* Details Section */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-secondary px-2.5 py-1 bg-secondary/10 rounded-full">
-              {listing.categoryName || "Marketplace"}
-            </span>
-            <span className="text-xs text-text/60 px-2 py-0.5 bg-gray-100 rounded">
-              {listing.condition}
-            </span>
-          </div>
-
-          <h1 className="font-bold text-3xl sm:text-4xl text-primary mb-3">{listing.title}</h1>
-
-          <div className="text-3xl font-bold text-primary mb-6">
-            {listing.type === "FREE" ? (
-              <span className="text-secondary">Free</span>
-            ) : listing.type === "EXCHANGE" ? (
-              <span className="text-accent">Exchange</span>
-            ) : (
-              `$${listing.price}`
-            )}
-          </div>
-
-          <p className="text-text/75 leading-relaxed mb-6 whitespace-pre-line">
-            {listing.description || "No description provided."}
-          </p>
-          
-          {/* Specs */}
-          <div className="grid grid-cols-2 gap-4 p-4 bg-card rounded-lg border border-border/50 mb-8">
-            <div>
-              <p className="text-xs text-text/50 uppercase font-semibold">Location</p>
-              <p className="font-medium text-text mt-0.5">{listing.location || "Campus"}</p>
-            </div>
-            <div>
-              <p className="text-xs text-text/50 uppercase font-semibold">Seller</p>
-              <p className="font-medium text-text mt-0.5">{listing.sellerName || "Fellow Student"}</p>
-            </div>
-            <div>
-              <p className="text-xs text-text/50 uppercase font-semibold">Listing Type</p>
-              <p className="font-medium text-text mt-0.5">
-                {listing.type === "FREE" ? "Free Giveaway" : listing.type === "EXCHANGE" ? "Item Exchange" : "Direct Sale"}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-text/50 uppercase font-semibold">Status</p>
-              <p className="font-medium text-text mt-0.5">{listing.status}</p>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex gap-4">
-            <button
-              onClick={handleToggleFavorite}
-              className={`flex-1 py-3 px-4 rounded-lg font-medium border transition-colors ${
-                isFavorite
-                  ? "bg-accent text-white border-accent"
-                  : "border-primary text-primary hover:bg-primary/5"
-              }`}
-            >
-              {isFavorite ? "★ Saved in Favorites" : "☆ Save to Favorites"}
-            </button>
-            <button
-              onClick={() => setShowContactModal(true)}
-              className="flex-1 bg-primary text-white py-3 px-4 rounded-lg font-medium hover:bg-secondary transition-colors"
-            >
-              Contact Seller
-            </button>
-          </div>
-
-          {/* Contact Seller Modal */}
-          {showContactModal && (
-            <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-              <div className="bg-card rounded-xl max-w-lg w-full p-6 shadow-xl border border-border/50">
-                <h3 className="font-bold text-xl text-primary mb-2">Send an Enquiry</h3>
-                <p className="text-sm text-text/70 mb-4">
-                  Send a message or offer to {listing.sellerName || "the seller"} for &quot;{listing.title}&quot;.
-                </p>
-
-                <form onSubmit={handleSendEnquiry} className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-text mb-1">Your Message</label>
-                    <textarea
-                      rows={3}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Hi, is this still available? Can we meet on campus?"
-                      className="w-full border border-border/50 rounded-lg p-3 text-sm focus:border-primary transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-text mb-1">Offer Price (Optional, $)</label>
-                    <input
-                      type="number"
-                      value={offerPrice}
-                      onChange={(e) => setOfferPrice(e.target.value)}
-                      placeholder={listing.price?.toString()}
-                      className="w-full border border-border/50 rounded-lg p-3 text-sm focus:border-primary transition-colors"
-                    />
-                  </div>
-
-                  <div className="flex justify-end gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setShowContactModal(false)}
-                      className="px-4 py-2 border border-border/50 rounded-lg text-sm text-text/70 hover:bg-gray-50"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="px-5 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-secondary transition-colors"
-                    >
-                      Send Message
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {/* Enquiries Section */}
-          <div className="mt-10 pt-8 border-t border-border/50">
-            <h2 className="font-semibold text-lg text-primary mb-3">Community Activity</h2>
-            {enquiries.length === 0 ? (
-              <p className="text-text/60 text-sm">No enquiries yet. Be the first to ask!</p>
-            ) : (
-              <div className="space-y-3">
-                {enquiries.map((eq: any) => (
-                  <div key={eq.id} className="p-3 bg-card rounded-lg border border-border/50 text-sm">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="font-medium text-text">{eq.buyerName || "Student"}</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-secondary/10 text-secondary">{eq.status}</span>
-                    </div>
-                    <p className="text-text/80">{eq.message || "Sent an enquiry"}</p>
-                    {eq.offerPrice !== null && eq.offerPrice !== undefined && (
-                      <p className="text-xs text-accent font-semibold mt-1">Offer: ${eq.offerPrice}</p>
-                    )}
-                  </div>
+            {listing.images.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto">
+                {listing.images.map((img) => (
+                  <button
+                    key={img}
+                    onClick={() => setSelectedImage(img)}
+                    className={`h-16 w-16 rounded border overflow-hidden ${
+                      selectedImage === img ? "border-primary border-2" : "border-border"
+                    }`}
+                  >
+                    <img src={img} alt="Thumbnail" className="w-full h-full object-cover" />
+                  </button>
                 ))}
               </div>
             )}
           </div>
+
+          {/* Product Info */}
+          <div className="flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <span className="badge-sale">{listing.type}</span>
+                <span className="badge-status badge-available">{listing.status}</span>
+              </div>
+
+              <h1 className="text-3xl font-bold text-primary mb-2">{listing.title}</h1>
+              <p className="text-2xl font-bold text-secondary mb-4">
+                {listing.type === "FREE" ? "Free" : `$${Number(listing.price).toFixed(2)}`}
+              </p>
+
+              <p className="text-text/80 mb-6 whitespace-pre-line">
+                {listing.description || "No description provided."}
+              </p>
+
+              <div className="space-y-2 text-sm text-text/70 border-t border-border/50 pt-4">
+                <div>
+                  <strong>Condition:</strong> {listing.condition.replace("_", " ")}
+                </div>
+                {listing.category && (
+                  <div className="capitalize">
+                    <strong>Category:</strong> {listing.category}
+                  </div>
+                )}
+                <div className="flex items-center gap-1.5">
+                  <UserIcon className="h-4 w-4" />
+                  <span>Seller: {listing.sellerName || "Student"}</span>
+                </div>
+                {(listing.location || listing.sellerCity) && (
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="h-4 w-4" />
+                    <span>{listing.location || listing.sellerCity}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-border/50">
+              <button
+                onClick={() => setShowContactModal(true)}
+                className="btn-primary w-full"
+              >
+                Contact Seller / Make Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Enquiries Section */}
+        <div className="mt-10 card-base p-6">
+          <h2 className="text-xl font-bold text-primary mb-4">
+            Enquiries ({enquiries.length})
+          </h2>
+          {enquiries.length === 0 ? (
+            <p className="text-sm text-text/60">No enquiries yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {enquiries.map((enq) => (
+                <div key={enq.id} className="p-3 rounded bg-background border border-border/50">
+                  <div className="flex items-center justify-between text-sm mb-1">
+                    <span className="font-medium text-primary">{enq.buyerName}</span>
+                    {enq.offerPrice !== undefined && (
+                      <span className="text-secondary font-semibold">
+                        Offer: ${Number(enq.offerPrice).toFixed(2)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-text/80">{enq.message}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Contact Seller Modal */}
+      {showContactModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-card rounded-lg max-w-md w-full p-6 shadow-xl">
+            <h3 className="text-xl font-bold text-primary mb-4">Contact Seller</h3>
+            <form onSubmit={handleSendEnquiry} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Message</label>
+                <textarea
+                  required
+                  rows={3}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Is this still available?"
+                  className="w-full border border-border/50 rounded p-2.5 focus:border-primary outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">
+                  Offer Price (optional)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={offerPrice}
+                  onChange={(e) => setOfferPrice(e.target.value)}
+                  placeholder="e.g. 20.00"
+                  className="w-full border border-border/50 rounded p-2.5 focus:border-primary outline-none"
+                />
+              </div>
+              <div className="flex gap-3 justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowContactModal(false)}
+                  className="btn-outline"
+                >
+                  Cancel
+                </button>
+                <button type="submit" className="btn-primary">
+                  Send Enquiry
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
