@@ -1,39 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
+import { Menu, X } from "lucide-react";
 
-export const Navbar = () => {
+export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [user, setUser] = useState<string | null>(null);
-
-  // Check auth status on mount
-  useEffect(() => {
-    // Check if user is logged in by checking localStorage or session
-    const storedUser = typeof window !== "undefined" ? localStorage.getItem("user") : null;
-    if (storedUser) {
-      setUser(storedUser);
-    }
-  }, []);
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-
-  const signOut = () => {
-    // Clear auth session
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("user");
-      sessionStorage.removeItem("authjs.session");
-    }
-    setUser(null);
-    // In a real app, use authjs signOut
-    const href = "/login";
-    window.location.href = href;
-  };
+  const { data: session } = useSession();
+  const userName = session?.user?.name || session?.user?.email;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-card border-b border-border/50 backdrop-blur-sm">
+    <nav className="sticky top-0 left-0 right-0 z-50 bg-card border-b border-border/50 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between flex-col sm:flex-row">
+        <div className="flex items-center justify-between">
           {/* Brand */}
           <div className="flex items-center gap-2">
             <Link
@@ -42,75 +22,90 @@ export const Navbar = () => {
             >
               2nd-class
             </Link>
-            <span className="text-xs text-secondary capitalize">Student Marketplace</span>
+            <span className="text-xs text-secondary hidden sm:inline">
+              Student Marketplace
+            </span>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden sm:block items-center gap-8">
-            <Link href="/" className="text-text">Home</Link>
-            <Link href="/marketplace" className="text-text">Marketplace</Link>
-            <Link href="/categories" className="text-text">Categories</Link>
-            
-            {/* Auth actions */}
-            {user ? (
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-text/80">{user}</span>
+          <div className="hidden sm:flex items-center gap-6">
+            <Link href="/" className="text-sm hover:text-primary transition-colors">
+              Home
+            </Link>
+            <Link href="/marketplace" className="text-sm hover:text-primary transition-colors">
+              Marketplace
+            </Link>
+            <Link href="/categories" className="text-sm hover:text-primary transition-colors">
+              Categories
+            </Link>
+
+            {userName ? (
+              <div className="flex items-center gap-3 pl-4 border-l border-border/50">
+                <span className="text-sm text-text/80">{userName}</span>
                 <button
-                  onClick={signOut}
-                  className="text-sm text-primary hover:underline"
+                  onClick={() => signOut({ callbackUrl: "/login" })}
+                  className="text-sm text-primary font-medium hover:underline"
                 >
                   Sign out
                 </button>
               </div>
             ) : (
-              <>
-                <Link href="/register" className="text-sm text-primary hover:underline">Register</Link>
-                <Link href="/login" className="text-sm text-primary hover:underline">Login</Link>
-              </>
+              <div className="flex items-center gap-3 pl-4 border-l border-border/50">
+                <Link href="/register" className="text-sm text-primary hover:underline">
+                  Register
+                </Link>
+                <Link href="/login" className="btn-primary text-sm py-1.5 px-3">
+                  Login
+                </Link>
+              </div>
             )}
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            onClick={toggleMenu}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="sm:hidden p-2 text-primary hover:text-secondary"
-            aria-label="Open menu"
+            aria-label="Toggle menu"
           >
-            <svg
-              className="h-6 w-6"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
-            <Link href="/" className="text-lg text-primary">Home</Link>
-            <Link href="/marketplace" className="text-lg text-secondary">Marketplace</Link>
-            <Link href="/categories" className="text-lg text-secondary">Categories</Link>
-            {user ? (
-              <>
-                <span className="text-sm text-text/80">{user}</span>
+          <div className="mt-4 pt-4 border-t border-border/50 flex flex-col gap-3 sm:hidden">
+            <Link href="/" onClick={() => setIsMenuOpen(false)} className="text-base text-primary">
+              Home
+            </Link>
+            <Link href="/marketplace" onClick={() => setIsMenuOpen(false)} className="text-base text-secondary">
+              Marketplace
+            </Link>
+            <Link href="/categories" onClick={() => setIsMenuOpen(false)} className="text-base text-secondary">
+              Categories
+            </Link>
+            {userName ? (
+              <div className="flex items-center justify-between pt-2 border-t border-border/50">
+                <span className="text-sm text-text/80">{userName}</span>
                 <button
-                  onClick={signOut}
-                  className="text-sm text-primary hover:underline"
+                  onClick={() => signOut({ callbackUrl: "/login" })}
+                  className="text-sm text-primary font-medium hover:underline"
                 >
                   Sign out
                 </button>
-              </>
+              </div>
             ) : (
-              <>
-                <Link href="/register" className="text-sm text-primary hover:underline">Register</Link>
-                <Link href="/login" className="text-sm text-primary hover:underline">Login</Link>
-              </>
+              <div className="flex items-center gap-4 pt-2 border-t border-border/50">
+                <Link href="/register" onClick={() => setIsMenuOpen(false)} className="text-sm text-primary hover:underline">
+                  Register
+                </Link>
+                <Link href="/login" onClick={() => setIsMenuOpen(false)} className="text-sm text-primary font-medium hover:underline">
+                  Login
+                </Link>
+              </div>
             )}
           </div>
         )}
       </div>
     </nav>
   );
-};
+}

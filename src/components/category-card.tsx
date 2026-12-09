@@ -1,55 +1,69 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
+import {
+  BookOpen,
+  Laptop,
+  Armchair,
+  PenTool,
+  Microwave,
+  Shirt,
+  Dumbbell,
+  Package,
+  ArrowRight,
+} from "lucide-react";
 
-export const CategoryCard = ({
-  icon,
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  books: BookOpen,
+  electronics: Laptop,
+  furniture: Armchair,
+  stationery: PenTool,
+  appliances: Microwave,
+  clothing: Shirt,
+  sports: Dumbbell,
+  other: Package,
+};
+
+interface CategoryCardProps {
+  title: string;
+  count: number | string;
+  href: string;
+  description: string;
+}
+
+export function CategoryCard({
   title,
   count,
   href,
   description,
-}: {
-  icon: string;
-  title: string;
-  count: string;
-  href: string;
-  description: string;
-}) => {
+}: CategoryCardProps) {
+  const Icon = ICON_MAP[title.toLowerCase()] || Package;
+
   return (
-    <div className="group bg-card rounded-lg p-6 border border-border/50 hover:shadow-md transition-shadow cursor-pointer">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-3">
-          <Image
-            src={icon}
-            alt={title}
-            width={32}
-            height={32}
-            className="group-hover:text-primary transition-colors"
-          />
-          <span className="font-medium text-text">{title}</span>
+    <Link
+      href={href}
+      className="card-base group p-6 flex flex-col justify-between"
+    >
+      <div>
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-md bg-primary/10 text-primary">
+              <Icon className="h-5 w-5" />
+            </div>
+            <span className="font-semibold text-primary">{title}</span>
+          </div>
+          <span className="text-xs font-medium text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">
+            {count}
+          </span>
         </div>
-        <span className="text-xs text-secondary">{count}</span>
+
+        <p className="text-sm text-text/70 line-clamp-2">{description}</p>
       </div>
 
-      <p className="text-sm text-text/70 line-clamp-2">{description}</p>
-
-      <Link
-        href={href}
-        className="mt-4 flex items-center gap-2 text-primary font-medium hover:underline transition-colors"
-      >
+      <div className="mt-4 flex items-center gap-1.5 text-sm text-primary font-medium group-hover:underline">
         View all
-        <svg
-          className="h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-        >
-          <path d="M5 12h14M12 5l7 7-7 7" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </Link>
-    </div>
+        <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+      </div>
+    </Link>
   );
-};
+}
 
 export default CategoryCard;
